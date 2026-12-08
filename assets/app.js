@@ -6,7 +6,7 @@
     selected: "ic_selected_v1",
     excluded: "ic_excluded_v1",
     seen: "ic_seen_v1",
-    prefs: "ic_view_prefs_v1",
+    prefs: "ic_view_prefs_v2",
   };
 
   const DOMAIN_LABELS = {
@@ -65,7 +65,9 @@
 
   const prefs = Object.assign(
     {
-      cols: 4,
+      desktopCols: 5,
+      mobileCols: 2,
+      userSetDesktopCols: false,
       cleanMode: false,
       uniformRatio: false,
       filterBarOpen: window.innerWidth >= 1180,
@@ -74,6 +76,24 @@
     },
     loadPrefs()
   );
+
+  function isMobileViewport() {
+    return window.innerWidth <= 768;
+  }
+
+  function getEffectiveCols() {
+    if (isMobileViewport()) {
+      const mc = Number(prefs.mobileCols) || 2;
+      return Math.max(1, Math.min(3, mc));
+    }
+    const dc = Number(prefs.desktopCols) || 5;
+    if (window.innerWidth < 960 && !prefs.userSetDesktopCols) {
+      return Math.min(dc, 3);
+    }
+    return Math.max(2, Math.min(6, dc));
+  }
+
+  let lastRenderedCols = getEffectiveCols();
 
   // Filter State
   const state = {
@@ -267,10 +287,11 @@
   }
 
   function applyViewPrefs() {
-    el.galleryGrid.classList.remove("cols-2", "cols-3", "cols-4", "cols-5");
-    el.galleryGrid.classList.add(`cols-${prefs.cols}`);
+    const activeCols = getEffectiveCols();
+    el.galleryGrid.classList.remove("cols-1", "cols-2", "cols-3", "cols-4", "cols-5", "cols-6");
+    el.galleryGrid.classList.add(`cols-${activeCols}`);
     document.querySelectorAll(".col-btn").forEach((btn) => {
-      btn.classList.toggle("active", Number(btn.dataset.cols) === Number(prefs.cols));
+      btn.classList.toggle("active", Number(btn.dataset.cols) === activeCols);
     });
 
     el.galleryGrid.classList.toggle("clean-mode", !!prefs.cleanMode);
@@ -505,14 +526,32 @@
       .replace(/"/g, "&quot;");
   }
 
+  function getHeightRatio(scene) {
+    if (prefs.uniformRatio) return 0.625;
+    if (scene.thumb_w && scene.thumb_h) {
+      return scene.thumb_h / scene.thumb_w;
+    }
+    if (scene.aspect_ratio && scene.aspect_ratio.includes(":")) {
+      const parts = scene.aspect_ratio.split(":");
+      const w = parseFloat(parts[0]);
+      const h = parseFloat(parts[1]);
+      if (w > 0 && h > 0) return h / w;
+    }
+    return 0.5625;
+  }
+
   function renderGallery() {
     updateCountersAndDock();
     filteredScenes = computeFilteredScenes();
+    const colCount = getEffectiveCols();
+    lastRenderedCols = colCount;
+    el.galleryGrid.classList.remove("cols-1", "cols-2", "cols-3", "cols-4", "cols-5", "cols-6");
+    el.galleryGrid.classList.add(`cols-${colCount}`);
 
     el.resultSummary.textContent =
       filteredScenes.length === allScenes.length
-        ? `当前展示全部 ${allScenes.length} 张效果图`
-        : `筛选结果：${filteredScenes.length} / ${allScenes.length} 张`;
+        ? `当前展示全部 ${allScenes.length} 张效果图（${colCount} 列瀑布流）`
+        : `筛选结果：${filteredScenes.length} / ${allScenes.length} 张（${colCount} 列瀑布流）`;
 
     if (!filteredScenes.length) {
       el.galleryGrid.innerHTML = `
@@ -524,7 +563,18 @@
       return;
     }
 
+    const colEls = [];
+    const colHeights = new Array(colCount).fill(0);
     const frag = document.createDocumentFragment();
+    for (let i = 0; i < colCount; i++) {
+      const col = document.createElement("div");
+      col.className = "masonry-col";
+      colEls.push(col);
+      frag.appendChild(col);
+    }
+
+    const captionWeight = prefs.cleanMode ? 0 : 0.2;
+
     filteredScenes.forEach((scene, idx) => {
       const isSel = selectedIds.has(scene.task_id);
       const isExc = excludedIds.has(scene.task_id);
@@ -575,7 +625,15 @@
         openLightbox(idx);
       });
 
-      frag.appendChild(card);
+      // Place card into shortest column for true balanced masonry waterfall
+      let targetCol = 0;
+      for (let c = 1; c < colCount; c++) {
+        if (colHeights[c] < colHeights[targetCol] - 0.001) {
+          targetCol = c;
+        }
+      }
+      colEls[targetCol].appendChild(card);
+      colHeights[targetCol] += getHeightRatio(scene) + captionWeight;
     });
 
     el.galleryGrid.innerHTML = "";
@@ -828,13 +886,33 @@
       renderGallery();
     });
 
-    // Column Buttons
+    // Column Buttons (Desktop & Mobile Masonry Reflow)
     document.querySelectorAll(".col-btn").forEach((btn) => {
       btn.addEventListener("click", () => {
-        prefs.cols = Number(btn.dataset.cols);
+        const chosen = Number(btn.dataset.cols);
+        if (isMobileViewport()) {
+          prefs.mobileCols = chosen;
+        } else {
+          prefs.desktopCols = chosen;
+          prefs.userSetDesktopCols = true;
+        }
         savePrefs();
         applyViewPrefs();
+        renderGallery();
       });
+    });
+
+    // Responsive Breakpoint Reflow (5-col Desktop <-> 2-col Mobile)
+    let resizeTimer = null;
+    window.addEventListener("resize", () => {
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(() => {
+        const nextCols = getEffectiveCols();
+        if (nextCols !== lastRenderedCols) {
+          applyViewPrefs();
+          renderGallery();
+        }
+      }, 120);
     });
 
     // View Toggles
@@ -842,12 +920,14 @@
       prefs.cleanMode = !prefs.cleanMode;
       savePrefs();
       applyViewPrefs();
+      renderGallery();
     });
 
     el.toggleRatioModeBtn.addEventListener("click", () => {
       prefs.uniformRatio = !prefs.uniformRatio;
       savePrefs();
       applyViewPrefs();
+      renderGallery();
     });
 
     el.toggleFilterBarBtn.addEventListener("click", () => {

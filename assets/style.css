@@ -401,37 +401,64 @@ button, select, input {
   font-weight: 600;
 }
 
-/* Main Gallery Grid */
+/* Main True Masonry Waterfall (瀑布流) */
+.mobile-only-col {
+  display: none;
+}
+
 .gallery-wrap {
-  max-width: 1840px;
+  max-width: 1920px;
   margin: 0 auto;
-  padding: 10px 28px 40px;
+  padding: 10px 24px 44px;
 }
 
 .gallery-grid {
-  display: grid;
-  gap: 20px;
-  align-items: start;
+  --masonry-gap: 14px;
+  display: flex;
+  align-items: flex-start;
+  gap: var(--masonry-gap);
+  width: 100%;
 }
 
-.gallery-grid.cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 26px; }
-.gallery-grid.cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; }
-.gallery-grid.cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; }
-.gallery-grid.cols-5 { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 14px; }
+.gallery-grid.cols-1 { --masonry-gap: 14px; }
+.gallery-grid.cols-2 { --masonry-gap: 20px; }
+.gallery-grid.cols-3 { --masonry-gap: 18px; }
+.gallery-grid.cols-4 { --masonry-gap: 16px; }
+.gallery-grid.cols-5 { --masonry-gap: 14px; }
+.gallery-grid.cols-6 { --masonry-gap: 12px; }
 
-@media (max-width: 1280px) {
-  .gallery-grid.cols-5 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.masonry-col {
+  flex: 1 1 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--masonry-gap);
 }
-@media (max-width: 1024px) {
-  .gallery-grid.cols-4, .gallery-grid.cols-5 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-}
-@media (max-width: 760px) {
-  .topbar-inner, .filterbar-inner, .subbar, .gallery-wrap { padding-left: 16px; padding-right: 16px; }
-  .gallery-grid.cols-3, .gallery-grid.cols-4, .gallery-grid.cols-5 { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
-  .shortcut-hint { display: none; }
-}
-@media (max-width: 480px) {
-  .gallery-grid.cols-2, .gallery-grid.cols-3, .gallery-grid.cols-4, .gallery-grid.cols-5 { grid-template-columns: 1fr; }
+
+@media (max-width: 768px) {
+  .topbar-inner, .filterbar-inner, .subbar, .gallery-wrap {
+    padding-left: 12px;
+    padding-right: 12px;
+  }
+  .topbar-inner {
+    padding-top: 10px;
+    padding-bottom: 10px;
+    gap: 10px;
+  }
+  .desktop-only-col {
+    display: none;
+  }
+  .mobile-only-col {
+    display: inline-block;
+  }
+  .gallery-grid,
+  .gallery-grid.cols-2,
+  .gallery-grid.cols-3 {
+    --masonry-gap: 10px;
+  }
+  .shortcut-hint {
+    display: none;
+  }
 }
 
 /* Minimalist Card */
@@ -586,8 +613,41 @@ button, select, input {
 
 /* Card Minimal Caption */
 .card-caption {
-  padding: 11px 13px 12px;
+  padding: 9px 11px 10px;
   background: #ffffff;
+}
+
+@media (max-width: 768px) {
+  .card {
+    border-radius: 8px;
+  }
+  .card-caption {
+    padding: 7px 9px 8px;
+  }
+  .caption-space {
+    font-size: 12.5px;
+  }
+  .caption-id {
+    font-size: 10px;
+  }
+  .caption-row-2 {
+    font-size: 11px;
+    margin-top: 2px;
+  }
+  .card-actions {
+    top: 7px;
+    right: 7px;
+    gap: 4px;
+  }
+  .card-action-btn {
+    width: 28px;
+    height: 28px;
+    font-size: 13px;
+  }
+  .card-top-left {
+    top: 7px;
+    left: 7px;
+  }
 }
 
 .gallery-grid.clean-mode .card-caption {
@@ -641,7 +701,7 @@ button, select, input {
 
 /* Empty State */
 .empty-state {
-  grid-column: 1 / -1;
+  width: 100%;
   padding: 88px 24px;
   text-align: center;
   border: 1px dashed var(--border-strong);

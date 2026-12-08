@@ -52,11 +52,13 @@
         <button class="ghost-toggle" id="toggleCleanModeBtn" title="切换净图模式（隐藏卡片文字，专注看图）">
           净图
         </button>
-        <div class="cols-switch" role="group" aria-label="每行列数">
-          <button class="col-btn" data-cols="2" title="2列大图对比">2</button>
-          <button class="col-btn" data-cols="3" title="3列标准看图">3</button>
-          <button class="col-btn active" data-cols="4" title="4列均衡浏览">4</button>
-          <button class="col-btn" data-cols="5" title="5列快速扫图">5</button>
+        <div class="cols-switch" role="group" aria-label="瀑布流列数">
+          <button class="col-btn mobile-only-col" data-cols="1" title="单列大图">1</button>
+          <button class="col-btn" data-cols="2" title="2列瀑布流">2</button>
+          <button class="col-btn" data-cols="3" title="3列瀑布流">3</button>
+          <button class="col-btn desktop-only-col" data-cols="4" title="4列瀑布流">4</button>
+          <button class="col-btn desktop-only-col active" data-cols="5" title="5列瀑布流 (电脑默认)">5</button>
+          <button class="col-btn desktop-only-col" data-cols="6" title="6列紧凑总览">6</button>
         </div>
       </div>
     </div>
@@ -126,7 +128,7 @@
 
   <!-- Main Gallery Canvas -->
   <main class="gallery-wrap">
-    <div class="gallery-grid cols-4" id="galleryGrid"></div>
+    <div class="gallery-grid cols-5" id="galleryGrid"></div>
   </main>
 
   <!-- Floating Selection Curation Dock -->

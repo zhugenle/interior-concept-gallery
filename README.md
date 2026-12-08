@@ -2,5 +2,5 @@
 
 - Online Curation Studio: https://concept.genle.art
 - GitHub Pages Mirror: https://zhugenle.github.io/interior-concept-gallery/
-- Total Synced Renders: **45** (`1200px` WebP thumbnails)
-- Last Synced: `2026-12-09T01:28:40+08:00`
+- Total Synced Renders: **98** (`1200px` WebP thumbnails)
+- Last Synced: `2026-12-09T02:12:42+08:00`
