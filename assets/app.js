@@ -68,8 +68,8 @@
       cols: 4,
       cleanMode: false,
       uniformRatio: false,
-      filterBarOpen: true,
-      drawerOpen: true,
+      filterBarOpen: window.innerWidth >= 1180,
+      drawerOpen: window.innerWidth >= 1024,
       darkBackdrop: false,
     },
     loadPrefs()
