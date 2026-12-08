@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Interior Concept — 室内空间看图与选图工作台</title>
+  <link rel="stylesheet" href="./assets/style.css" />
+</head>
+<body>
+  <!-- Sticky Top Minimalist Navigation & View Bar -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand-group">
+        <div class="brand-mark"></div>
+        <div>
+          <div class="brand-title-row">
+            <h1 class="brand-title">Interior Concept</h1>
+            <span class="brand-tag">选图工作台</span>
+          </div>
+          <p class="brand-meta" id="headerMeta">正在载入图库...</p>
+        </div>
+      </div>
+
+      <!-- Curation Status Tabs -->
+      <nav class="status-tabs" id="statusTabs" aria-label="选图状态筛选">
+        <button class="status-tab active" data-status="all">
+          全部 <span class="tab-count" id="countAll">0</span>
+        </button>
+        <button class="status-tab" data-status="unread">
+          新上传 <span class="tab-count dot-accent" id="countUnread">0</span>
+        </button>
+        <button class="status-tab" data-status="selected">
+          已选入围 <span class="tab-count emerald" id="countSelected">0</span>
+        </button>
+        <button class="status-tab" data-status="unmarked">
+          待审看 <span class="tab-count" id="countUnmarked">0</span>
+        </button>
+        <button class="status-tab" data-status="excluded">
+          已排除 <span class="tab-count" id="countExcluded">0</span>
+        </button>
+      </nav>
+
+      <!-- View Controls: Clean Mode, Aspect Mode, Density -->
+      <div class="view-controls">
+        <button class="ghost-toggle" id="toggleFilterBarBtn" title="展开/收起多维筛选栏">
+          <span>筛选</span>
+          <span class="filter-badge" id="activeFilterCount" hidden>0</span>
+        </button>
+        <button class="ghost-toggle" id="toggleRatioModeBtn" title="切换原画幅比例 / 统一整齐裁切">
+          原画幅
+        </button>
+        <button class="ghost-toggle" id="toggleCleanModeBtn" title="切换净图模式（隐藏卡片文字，专注看图）">
+          净图
+        </button>
+        <div class="cols-switch" role="group" aria-label="每行列数">
+          <button class="col-btn" data-cols="2" title="2列大图对比">2</button>
+          <button class="col-btn" data-cols="3" title="3列标准看图">3</button>
+          <button class="col-btn active" data-cols="4" title="4列均衡浏览">4</button>
+          <button class="col-btn" data-cols="5" title="5列快速扫图">5</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Collapsible Multi-Dimensional Filter Bar -->
+    <div class="filterbar" id="filterBar">
+      <div class="filterbar-inner">
+        <div class="domain-pills" id="domainPills">
+          <button class="pill active" data-domain="">全部空间</button>
+          <button class="pill" data-domain="commercial">商业公装</button>
+          <button class="pill" data-domain="luxury_villa">豪华别墅</button>
+          <button class="pill" data-domain="residential">平层家装</button>
+        </div>
+
+        <div class="filter-selects">
+          <select id="filterMode" aria-label="空间形态">
+            <option value="">全部形态</option>
+          </select>
+          <select id="filterFamily" aria-label="美学谱系">
+            <option value="">全部谱系</option>
+          </select>
+          <select id="filterStyle" aria-label="具体风格">
+            <option value="">全部风格</option>
+          </select>
+          <select id="filterSpace" aria-label="空间功能">
+            <option value="">全部空间类型</option>
+          </select>
+          <select id="filterBatch" aria-label="生成批次">
+            <option value="">全部批次</option>
+          </select>
+          <select id="filterRatio" aria-label="画幅比例">
+            <option value="">全部画幅</option>
+          </select>
+          <select id="sortOrder" aria-label="排序方式">
+            <option value="newest">最新入库优先</option>
+            <option value="id_desc">编号倒序</option>
+            <option value="id_asc">编号正序</option>
+            <option value="style">按风格聚合</option>
+            <option value="space">按空间聚合</option>
+          </select>
+        </div>
+
+        <div class="search-group">
+          <input
+            type="search"
+            id="searchInput"
+            placeholder="搜索编号、空间、风格、结构或材质 (按 / 聚焦)..."
+            autocomplete="off"
+          />
+          <button class="text-btn" id="markAllReadBtn" hidden>全部标为已看</button>
+          <button class="text-btn" id="selectFilteredBtn" title="将当前筛选结果一键加入已选">全选当前</button>
+          <button class="text-btn" id="importSelectionBtn" title="导入之前导出的选图 JSON 清单">导入清单</button>
+          <input type="file" id="importFileInput" accept=".json,application/json" hidden />
+          <button class="text-btn reset" id="resetFiltersBtn" hidden>重置筛选</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Result Summary Sub-bar -->
+  <div class="subbar">
+    <div class="subbar-left" id="resultSummary">正在整理图像...</div>
+    <div class="subbar-right">
+      <span class="shortcut-hint">快捷键：点击看大图 · <b>←/→</b> 翻页 · <b>S/空格</b> 选图 · <b>X</b> 排除 · <b>I</b> 配方</span>
+    </div>
+  </div>
+
+  <!-- Main Gallery Canvas -->
+  <main class="gallery-wrap">
+    <div class="gallery-grid cols-4" id="galleryGrid"></div>
+  </main>
+
+  <!-- Floating Selection Curation Dock -->
+  <aside class="selection-dock" id="selectionDock" hidden>
+    <div class="dock-thumbs" id="dockThumbs"></div>
+    <div class="dock-count">
+      已选 <strong id="dockCountNum">0</strong> 张
+    </div>
+    <div class="dock-divider"></div>
+    <div class="dock-actions">
+      <button class="dock-btn" id="dockFilterSelectedBtn">仅看已选</button>
+      <button class="dock-btn primary" id="dockCopyIdsBtn">复制编号与原图路径</button>
+      <button class="dock-btn" id="dockExportJsonBtn">导出 JSON</button>
+      <button class="dock-btn" id="dockExportCsvBtn">导出 CSV</button>
+      <button class="dock-btn danger" id="dockClearBtn">清空</button>
+    </div>
+  </aside>
+
+  <!-- Fullscreen Architectural Lightbox -->
+  <div class="lightbox" id="lightbox" hidden aria-modal="true" role="dialog">
+    <div class="lb-topbar">
+      <div class="lb-title-wrap">
+        <span class="lb-index" id="lbIndex">1 / 1</span>
+        <span class="lb-title" id="lbTitle">空间标题</span>
+        <span class="lb-subtitle" id="lbSubtitle">风格 · 编号</span>
+      </div>
+
+      <div class="lb-actions">
+        <button class="lb-btn select-action" id="lbSelectBtn" title="快捷键 S 或 空格">
+          <span class="check-icon">✓</span>
+          <span id="lbSelectLabel">选入方案 (S)</span>
+        </button>
+        <button class="lb-btn exclude-action" id="lbExcludeBtn" title="快捷键 X">
+          <span id="lbExcludeLabel">排除 (X)</span>
+        </button>
+        <div class="lb-sep"></div>
+        <button class="lb-btn" id="lbZoomBtn" title="点击图片亦可切换 1:1 放大细节">放大细节</button>
+        <button class="lb-btn" id="lbBackdropBtn" title="切换纯白画廊底 / 暗房审片底">暗底</button>
+        <button class="lb-btn active" id="lbInfoToggleBtn" title="快捷键 I 显示/隐藏设计配方">配方 (I)</button>
+        <button class="lb-btn close-btn" id="lbCloseBtn" title="Esc 关闭">✕</button>
+      </div>
+    </div>
+
+    <div class="lb-body">
+      <div class="lb-stage" id="lbStage">
+        <button class="lb-nav prev" id="lbPrevBtn" aria-label="上一张">‹</button>
+        <div class="lb-img-container" id="lbImgContainer">
+          <img id="lbImg" src="" alt="" draggable="false" />
+        </div>
+        <button class="lb-nav next" id="lbNextBtn" aria-label="下一张">›</button>
+      </div>
+
+      <aside class="lb-drawer" id="lbDrawer">
+        <div class="drawer-section">
+          <div class="drawer-badges" id="lbBadges"></div>
+          <h2 class="drawer-heading" id="drawerSpaceTitle"></h2>
+          <p class="drawer-style" id="drawerStyleTitle"></p>
+          <p class="drawer-id" id="drawerTaskId"></p>
+        </div>
+
+        <div class="drawer-section">
+          <div class="section-label">8 维空间与材质配方</div>
+          <dl class="recipe-list" id="drawerRecipe"></dl>
+        </div>
+
+        <div class="drawer-section">
+          <div class="section-label">质检与规格信息</div>
+          <div class="qc-box" id="drawerQc"></div>
+        </div>
+
+        <div class="drawer-section">
+          <div class="section-label-row">
+            <span class="section-label">本地高清原图路径</span>
+            <button class="mini-copy-btn" id="copyOrigPathBtn">复制路径</button>
+          </div>
+          <code class="path-code" id="drawerOrigPath"></code>
+        </div>
+
+        <div class="drawer-section">
+          <div class="section-label-row">
+            <span class="section-label">英文生图 Prompt</span>
+            <button class="mini-copy-btn" id="copyPromptBtn">复制 Prompt</button>
+          </div>
+          <div class="prompt-box" id="drawerPrompt"></div>
+        </div>
+
+        <div class="drawer-footer">
+          <a class="download-link" id="downloadThumbLink" href="#" download>下载当前高清预览图 (.webp)</a>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <!-- Minimal Toast Notification -->
+  <div class="toast" id="toast" hidden></div>
+
+  <script src="./data/catalog.js"></script>
+  <script src="./assets/app.js"></script>
+</body>
+</html>
