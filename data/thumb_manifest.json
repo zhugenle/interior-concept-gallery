@@ -337,19 +337,6 @@
     "max_edge": 1200,
     "converted_at": "2026-12-09T01:20:28+08:00"
   },
-  "BATCH-0001-S19": {
-    "task_id": "BATCH-0001-S19",
-    "source_rel": "outputs/commercial/tuscan_renaissance_villa/BATCH-0001-S19_non_box_3d_executive_boardroom.png",
-    "source_size": 3513981,
-    "thumb_rel": "thumbs/commercial/BATCH-0001-S19.webp",
-    "orig_w": 1672,
-    "orig_h": 941,
-    "thumb_w": 1200,
-    "thumb_h": 675,
-    "thumb_bytes": 273744,
-    "max_edge": 1200,
-    "converted_at": "2026-12-09T01:20:28+08:00"
-  },
   "BATCH-0001-S18": {
     "task_id": "BATCH-0001-S18",
     "source_rel": "outputs/commercial/kyoto_traditional_machiya/BATCH-0001-S18_non_box_3d_fine_dining_restaurant.png",
@@ -620,19 +607,6 @@
     "thumb_w": 1200,
     "thumb_h": 900,
     "thumb_bytes": 276602,
-    "max_edge": 1200,
-    "converted_at": "2026-12-09T01:39:00+08:00"
-  },
-  "TEST-004-S02": {
-    "task_id": "TEST-004-S02",
-    "source_rel": "outputs/luxury_villa/victorian_steampunk_atelier/TEST-004-S02_classic_balanced_villa_grand_banquet_dining.png",
-    "source_size": 2953580,
-    "thumb_rel": "thumbs/luxury_villa/TEST-004-S02.webp",
-    "orig_w": 1672,
-    "orig_h": 941,
-    "thumb_w": 1200,
-    "thumb_h": 675,
-    "thumb_bytes": 220290,
     "max_edge": 1200,
     "converted_at": "2026-12-09T01:39:00+08:00"
   },
@@ -1231,19 +1205,6 @@
     "thumb_w": 900,
     "thumb_h": 1200,
     "thumb_bytes": 187572,
-    "max_edge": 1200,
-    "converted_at": "2026-12-09T02:12:10+08:00"
-  },
-  "BATCH-0003-S12": {
-    "task_id": "BATCH-0003-S12",
-    "source_rel": "outputs/commercial/miami_tropical_art_deco/BATCH-0003-S12_non_box_3d_contemporary_art_gallery.png",
-    "source_size": 2941416,
-    "thumb_rel": "thumbs/commercial/BATCH-0003-S12.webp",
-    "orig_w": 1672,
-    "orig_h": 941,
-    "thumb_w": 1200,
-    "thumb_h": 675,
-    "thumb_bytes": 185508,
     "max_edge": 1200,
     "converted_at": "2026-12-09T02:12:10+08:00"
   },
