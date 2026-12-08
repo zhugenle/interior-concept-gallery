@@ -1,5 +1,5 @@
 window.INTERIOR_CATALOG = {
-  "generated_at": "2026-12-09T02:14:38+08:00",
+  "generated_at": "2026-12-09T02:23:08+08:00",
   "thumb_spec": "WebP 1200px",
   "total_taxonomy_styles": 80,
   "stats": {
