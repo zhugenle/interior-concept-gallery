@@ -10424,5 +10424,31 @@
     "thumb_bytes": 129808,
     "max_edge": 1200,
     "converted_at": "2026-12-10T20:07:17+08:00"
+  },
+  "BATCH-0049-S02": {
+    "task_id": "BATCH-0049-S02",
+    "source_rel": "outputs/commercial/modern_baroque_palace/BATCH-0049-S02_non_box_3d_creative_design_office.jpg",
+    "source_size": 1039570,
+    "thumb_rel": "thumbs/commercial/BATCH-0049-S02.webp",
+    "orig_w": 1344,
+    "orig_h": 756,
+    "thumb_w": 1200,
+    "thumb_h": 675,
+    "thumb_bytes": 209736,
+    "max_edge": 1200,
+    "converted_at": "2026-12-10T20:40:20+08:00"
+  },
+  "BATCH-0049-S01": {
+    "task_id": "BATCH-0049-S01",
+    "source_rel": "outputs/commercial/mayfair_bespoke_tailored_luxe/BATCH-0049-S01_grand_expansive_boutique_cafe.jpg",
+    "source_size": 729003,
+    "thumb_rel": "thumbs/commercial/BATCH-0049-S01.webp",
+    "orig_w": 1344,
+    "orig_h": 756,
+    "thumb_w": 1200,
+    "thumb_h": 675,
+    "thumb_bytes": 129972,
+    "max_edge": 1200,
+    "converted_at": "2026-12-10T20:40:20+08:00"
   }
 }
